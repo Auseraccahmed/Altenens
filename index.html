@@ -655,32 +655,6 @@
       cursor: pointer;
     }
 
-    .apple-balance-pill {
-      background: rgba(9, 25, 15, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
-      padding: 5px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .apple-plus-btn {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #f5b921;
-      color: #111;
-      font-weight: 900;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
     .apple-title-bar {
       text-align: center;
       font-size: 13px;
@@ -836,41 +810,14 @@
       direction: ltr;
     }
 
-    .apple-mod-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .mod-btn {
-      background: rgba(18, 48, 36, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #7ea38e;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 8px 0;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .mod-btn.active-mod {
-      background: linear-gradient(180deg, #ffca28 0%, #f59e0b 100%);
-      color: #ffffff;
-      border-color: #ffe082;
-      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.45);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-    }
-
     .apple-bet-row {
-      display: grid;
-      grid-template-columns: 1fr 105px;
-      gap: 10px;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       background: rgba(9, 24, 14, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 12px;
-      padding: 8px 10px;
+      padding: 10px 14px;
     }
 
     .bet-amount-box {
@@ -888,18 +835,6 @@
     .bet-range-hint {
       font-size: 10px;
       color: #7fa38b;
-    }
-
-    .btn-apple-play {
-      background: linear-gradient(180deg, #ffca28 0%, #f59e0b 100%);
-      color: #111;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 0;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-      letter-spacing: 0.5px;
     }
 
     .apple-footer-bar {
@@ -941,31 +876,6 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-    }
-
-    .crash-balance-pill {
-      background: #1b2234;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 20px;
-      padding: 5px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .crash-plus-btn {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #f5b921;
-      color: #111;
-      font-weight: 900;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .crash-top-tabs {
@@ -1293,10 +1203,6 @@
     <section id="apple-screen" class="screen">
       <div class="apple-top-hud">
         <button type="button" class="apple-hud-btn" onclick="backToLobby()">&#8249;</button>
-        <div class="apple-balance-pill">
-          <span>2.3 ج.م</span>
-          <span class="apple-plus-btn" onclick="initAppleBoard()">+</span>
-        </div>
         <div style="display:flex; gap:6px;">
           <span class="apple-hud-btn" style="font-size:14px;" onclick="initAppleBoard()">↻</span>
           <span class="apple-hud-btn" style="font-size:14px;">i</span>
@@ -1311,19 +1217,11 @@
       <div id="apple-board" class="apple-grid-area"></div>
 
       <div class="apple-bottom-controls">
-        <div class="apple-mod-row">
-          <button type="button" class="mod-btn active-mod" onclick="setBetMod(this, 'min')">MIN</button>
-          <button type="button" class="mod-btn" onclick="setBetMod(this, 'x2')">X2</button>
-          <button type="button" class="mod-btn" onclick="setBetMod(this, 'half')">X/2</button>
-          <button type="button" class="mod-btn" onclick="setBetMod(this, 'max')">MAX</button>
-        </div>
-
         <div class="apple-bet-row">
           <div class="bet-amount-box">
             <div id="apple-bet-display" class="bet-amount-val">12.43 ج.م</div>
             <div class="bet-range-hint">From 10 ج.م - to 70 032.31 ج.م</div>
           </div>
-          <button type="button" class="btn-apple-play" onclick="initAppleBoard()">PLAY</button>
         </div>
 
         <div class="apple-footer-bar">
@@ -1337,10 +1235,6 @@
     <section id="crash-screen" class="screen">
       <div class="crash-top-hud">
         <button type="button" class="crash-hud-btn" onclick="backToLobby()">&#8249;</button>
-        <div class="crash-balance-pill">
-          <span>2.3 ج.م</span>
-          <span class="crash-plus-btn">+</span>
-        </div>
         <div style="width:34px;"></div>
       </div>
 
@@ -1522,18 +1416,6 @@
     let activeAppleRow = 1;
     let appleGameOver = false;
 
-    function setBetMod(btn, mode) {
-      document.querySelectorAll(".mod-btn").forEach(b => b.classList.remove("active-mod"));
-      btn.classList.add("active-mod");
-
-      if (mode === "min") currentBetVal = 10.00;
-      else if (mode === "x2") currentBetVal = Math.min(70032.31, parseFloat((currentBetVal * 2).toFixed(2)));
-      else if (mode === "half") currentBetVal = Math.max(10.00, parseFloat((currentBetVal / 2).toFixed(2)));
-      else if (mode === "max") currentBetVal = 70032.31;
-
-      document.getElementById("apple-bet-display").textContent = currentBetVal.toFixed(2) + " ج.م";
-    }
-
     function updateAppleRowStates() {
       const rows = document.querySelectorAll("#apple-board .apple-row");
       rows.forEach(row => {
@@ -1558,6 +1440,7 @@
       board.innerHTML = "";
       activeAppleRow = 1;
       appleGameOver = false;
+      document.getElementById("apple-bet-display").textContent = currentBetVal.toFixed(2) + " ج.م";
 
       for (let r = 10; r >= 1; r--) {
         const rowEl = document.createElement("div");
@@ -1659,7 +1542,6 @@
       const plotW = W - leftPad - rightPad;
       const plotH = H - topPad - bottomPad;
 
-      // Subtle horizontal dashed/faint grid lines
       ctx.save();
       const rows = 5;
       for (let i = 0; i <= rows; i++) {
@@ -1672,7 +1554,6 @@
         ctx.stroke();
       }
 
-      // Layered background mountain silhouette
       const mountainBaseY = H - bottomPad;
       ctx.beginPath();
       ctx.moveTo(leftPad + 6, mountainBaseY);
@@ -1692,7 +1573,6 @@
       ctx.fillStyle = "rgba(37, 46, 72, 0.42)";
       ctx.fill();
 
-      // Left vertical axis dots
       const vDots = 6;
       for (let d = 0; d < vDots; d++) {
         const dy = topPad + 14 + (d / (vDots - 1)) * (plotH - 28);
@@ -1702,7 +1582,6 @@
         ctx.fill();
       }
 
-      // Bottom horizontal axis dots
       const hDots = 7;
       for (let h = 0; h < hDots; h++) {
         const hx = leftPad + 24 + (h / (hDots - 1)) * (plotW - 42);
@@ -1732,7 +1611,6 @@
         ctx.fill();
       }
 
-      // Orbiting golden/amber tick marker around countdown
       const elapsedSteps = (totalSteps - countdown) + stepProgress;
       const sweepAngle = -Math.PI * 0.85 + ((elapsedSteps % totalSteps) / totalSteps) * (Math.PI * 1.45);
       const tx = cx + Math.cos(sweepAngle) * radius;
@@ -1747,7 +1625,6 @@
       ctx.fill();
       ctx.restore();
 
-      // Solid anchor dot near bottom-left of arc
       const anchorAngle = Math.PI * 0.62;
       ctx.beginPath();
       ctx.arc(cx + Math.cos(anchorAngle) * radius, cy + Math.sin(anchorAngle) * radius, 4.5, 0, Math.PI * 2);
@@ -1874,7 +1751,6 @@
     function drawCrashPlane(ctx, W, H, progress, exploded, now) {
       const { startX, startY, ctrlX, ctrlY, endX, endY } = getFlightPoint(W, H, progress);
 
-      // Golden ribbon trail under curve
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(startX, startY);
@@ -1884,7 +1760,6 @@
       ctx.fillStyle = exploded ? "rgba(255, 107, 87, 0.14)" : "rgba(218, 165, 32, 0.16)";
       ctx.fill();
 
-      // Main golden trajectory line
       ctx.beginPath();
       ctx.moveTo(startX, startY);
       ctx.quadraticCurveTo(ctrlX, ctrlY, endX, endY);
@@ -1894,7 +1769,6 @@
       ctx.restore();
 
       if (exploded) {
-        // Dark soot & amber explosion puff like recorded crash
         ctx.save();
         ctx.translate(endX, endY);
         const puffs = [
@@ -1916,7 +1790,6 @@
         return;
       }
 
-      // Compute tangent angle along quadratic bezier for realistic pitch
       const dx = 2 * (1 - progress) * (ctrlX - startX) + 2 * progress * (endX - ctrlX);
       const dy = 2 * (1 - progress) * (ctrlY - startY) + 2 * progress * (endY - ctrlY);
       const angle = Math.atan2(dy, dx);
@@ -1925,7 +1798,6 @@
       ctx.translate(endX, endY);
       ctx.rotate(angle);
 
-      // Fuselage (golden-amber propeller plane)
       const bodyGrad = ctx.createLinearGradient(-22, -10, 20, 10);
       bodyGrad.addColorStop(0, "#b87c24");
       bodyGrad.addColorStop(0.55, "#e2a63b");
@@ -1942,13 +1814,11 @@
       ctx.closePath();
       ctx.fill();
 
-      // Cockpit canopy
       ctx.fillStyle = "#4b3621";
       ctx.beginPath();
       ctx.ellipse(3, -4.5, 6.5, 3.2, -0.15, 0, Math.PI * 2);
       ctx.fill();
 
-      // Side wing highlight
       ctx.fillStyle = "#c98b2c";
       ctx.beginPath();
       ctx.moveTo(-4, 1);
@@ -1958,7 +1828,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Animated spinning front propeller
       const propSpin = Math.abs(Math.sin(now * 0.035));
       const bladeHalf = 4 + propSpin * 11;
       ctx.strokeStyle = "#f8e3a1";
@@ -1985,4 +1854,5 @@
   </script>
 </body>
 </html>
+
 
