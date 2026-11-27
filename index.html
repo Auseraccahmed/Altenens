@@ -60,63 +60,86 @@
       display: flex;
     }
 
-    /* ================= SMS NOTIFICATION ================= */
-    .sms-banner {
+    /* ================= CENTER MODAL MESSAGE ================= */
+    .center-modal-backdrop {
       position: fixed;
-      top: -140px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 406px;
-      background: rgba(26, 12, 15, 0.96);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 59, 48, 0.45);
-      border-radius: 18px;
-      padding: 14px 16px;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
       z-index: 9999;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
-      transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      direction: rtl;
-    }
-
-    .sms-banner.show {
-      top: 14px;
-    }
-
-    .sms-header {
-      display: flex;
+      display: none;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-      font-size: 12px;
-      color: #d6b8b8;
+      justify-content: center;
+      padding: 20px;
     }
 
-    .sms-app {
+    .center-modal-backdrop.show {
       display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 700;
-      color: #ff4d42;
     }
 
-    .sms-body {
-      font-size: 13.5px;
-      line-height: 1.5;
+    .center-modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: rgba(24, 10, 14, 0.98);
+      border: 1.5px solid rgba(255, 59, 48, 0.7);
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 24px rgba(255, 42, 31, 0.25);
+      animation: popIn 0.22s ease-out;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.92);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .center-modal-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ff594d;
+      margin-bottom: 10px;
+    }
+
+    .center-modal-text {
+      font-size: 14.5px;
+      line-height: 1.7;
       color: #ffffff;
+      margin-bottom: 14px;
+      word-break: break-word;
     }
 
-    .sms-code-highlight {
+    .center-modal-link {
       display: inline-block;
-      background: rgba(255, 42, 31, 0.2);
-      color: #ffd43b;
-      border: 1px solid rgba(255, 59, 48, 0.65);
-      padding: 1px 8px;
-      border-radius: 6px;
+      margin-top: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #229ED9, #166ea0);
+      color: #ffffff;
       font-weight: 800;
-      letter-spacing: 2px;
-      font-size: 15px;
-      margin: 0 3px;
+      font-size: 13.5px;
+      text-decoration: none;
+      direction: ltr;
+      box-shadow: 0 6px 18px rgba(34, 158, 217, 0.35);
+    }
+
+    .center-modal-close {
+      margin-top: 14px;
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8f5f5;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* ================= DRAGON FIRE THEME (LOGIN & LOBBY) ================= */
@@ -264,7 +287,7 @@
     .code-row .input-box {
       flex: 1;
       text-align: center;
-      letter-spacing: 3px;
+      letter-spacing: 1.5px;
       font-weight: 700;
       direction: ltr;
     }
@@ -573,7 +596,7 @@
       fill: #f5b921;
     }
 
-    /* ================= APPLE OF FORTUNE (FOREST THEME + STEP MULTIPLIERS + TRAP) ================= */
+    /* ================= APPLE OF FORTUNE ================= */
     #apple-screen {
       position: relative;
       background:
@@ -765,7 +788,6 @@
       cursor: default;
     }
 
-    /* Active row basket/sack preview */
     .apple-row.active-row .wood-disc:not(.revealed)::after {
       content: "🧺";
       font-size: 18px;
@@ -775,7 +797,6 @@
       pointer-events: none;
     }
 
-    /* Red circular trap indicator on rotten apple */
     .trap-ring {
       position: absolute;
       inset: 3px;
@@ -826,7 +847,7 @@
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
     }
 
-    /* ================= CRASH (VIDEO STYLE + TARGET BELOW PLANE) ================= */
+    /* ================= CRASH ================= */
     #crash-screen {
       background: #0d1220;
       color: #fff;
@@ -881,7 +902,6 @@
       border: none;
     }
 
-    /* Crash Top Stage matching recorded flight motion */
     .crash-top-box {
       margin: 0 14px;
       height: 255px;
@@ -964,7 +984,6 @@
       color: #ff6b57;
     }
 
-    /* Pre-round crash target box right below the plane */
     .crash-target-card {
       margin: 16px 14px auto;
       background: #151c2e;
@@ -1006,29 +1025,29 @@
 </head>
 <body>
 
-  <!-- SMS Notification Banner -->
-  <div id="sms-banner" class="sms-banner">
-    <div class="sms-header">
-      <div class="sms-app">💬 الرسائل • SMS</div>
-      <span>الآن</span>
+  <!-- Center Modal Message -->
+  <div id="center-modal" class="center-modal-backdrop" onclick="closeCenterModal(event)">
+    <div class="center-modal-card" onclick="event.stopPropagation()">
+      <div class="center-modal-title">طلب كود التفعيل</div>
+      <div class="center-modal-text">
+        ارسل كلمة كود هنا
+        <br />
+        <a
+          class="center-modal-link"
+          href="https://t.me/Altenensiselitebot"
+          target="_blank"
+          rel="noopener noreferrer"
+        >https://t.me/Altenensiselitebot</a>
+      </div>
+      <button type="button" class="center-modal-close" onclick="hideCenterModal()">إغلاق</button>
     </div>
-    <div class="sms-body" id="sms-banner-text"></div>
   </div>
 
   <div class="app-shell">
 
     <!-- ==================== 1. LOGIN SCREEN ==================== -->
     <section id="login-screen" class="screen active">
-      <div class="dragon-bg-layer">
-        <svg class="dragon-svg-bg" viewBox="0 0 430 860" preserveAspectRatio="xMidYMid slice">
-          <circle cx="330" cy="145" r="95" fill="#d91610" opacity="0.55" />
-          <path d="M55 240 C95 110, 235 60, 325 115 C365 140, 375 185, 345 215 L315 210 L295 245 L265 225 C225 250, 175 275, 130 340 C95 390, 80 470, 55 560 Z" fill="#180507" stroke="#ff2a1f" stroke-width="3" />
-          <circle cx="298" cy="155" r="7" fill="#ff3b2f" />
-          <path d="M270 115 L292 75 L286 122 Z" fill="#260709" stroke="#ff2a1f" stroke-width="2" />
-          <path d="M240 120 L256 80 L256 126 Z" fill="#260709" stroke="#ff2a1f" stroke-width="2" />
-          <path d="M0 730 L50 675 L95 725 L145 660 L205 735 L270 670 L330 730 L385 675 L430 725 L430 860 L0 860 Z" fill="#120406" stroke="#b81111" stroke-width="2" />
-        </svg>
-      </div>
+      <div class="dragon-bg-layer"></div>
 
       <div class="login-top">
         <div class="brand-logo">
@@ -1052,7 +1071,7 @@
         <div class="input-group">
           <label>الكود</label>
           <div class="code-row">
-            <input type="text" id="login-code" class="input-box" maxlength="6" placeholder="------" inputmode="numeric" />
+            <input type="text" id="login-code" class="input-box" placeholder="أدخل الكود" dir="ltr" />
             <button type="button" class="btn-request-code" id="btn-request-code">طلب كود</button>
           </div>
         </div>
@@ -1069,14 +1088,7 @@
 
     <!-- ==================== 2. LOBBY SCREEN ==================== -->
     <section id="lobby-screen" class="screen">
-      <div class="lobby-bg-layer">
-        <svg class="dragon-svg-bg" viewBox="0 0 430 860" preserveAspectRatio="xMidYMid slice">
-          <circle cx="335" cy="150" r="90" fill="#d91610" opacity="0.48" />
-          <path d="M40 250 C85 120, 230 65, 325 120 C362 142, 370 185, 342 212 L312 208 L292 242 L262 222 C220 248, 172 280, 125 350 C88 405, 72 490, 45 590 Z" fill="#180507" stroke="#ff2a1f" stroke-width="3" />
-          <circle cx="298" cy="158" r="7" fill="#ff3b2f" />
-          <path d="M0 740 L55 685 L105 735 L160 670 L220 740 L285 680 L345 735 L430 685 L430 860 L0 860 Z" fill="#120406" stroke="#b81111" stroke-width="2" />
-        </svg>
-      </div>
+      <div class="lobby-bg-layer"></div>
 
       <header class="lobby-header">
         <div class="lobby-user-badge">
@@ -1233,42 +1245,22 @@
   </div>
 
   <script>
-    /* ==================== DEVICE & OTP AUTH LOGIC ==================== */
-    const DEVICE_KEY = "altenens_device_fp";
-    const CODES_STORE_KEY = "altenens_otp_records";
+    /* ==================== FIXED CODE & LOGIN LOGIC ==================== */
+    const FIXED_ACCESS_CODE = "AltenesElite101";
     const SESSION_KEY = "altenens_active_session";
 
-    function getDeviceId() {
-      let fp = localStorage.getItem(DEVICE_KEY);
-      if (!fp) {
-        fp = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
-        localStorage.setItem(DEVICE_KEY, fp);
+    function showCenterModal() {
+      document.getElementById("center-modal").classList.add("show");
+    }
+
+    function hideCenterModal() {
+      document.getElementById("center-modal").classList.remove("show");
+    }
+
+    function closeCenterModal(e) {
+      if (e.target && e.target.id === "center-modal") {
+        hideCenterModal();
       }
-      return fp;
-    }
-
-    function getOtpRecords() {
-      try {
-        return JSON.parse(localStorage.getItem(CODES_STORE_KEY) || "{}");
-      } catch {
-        return {};
-      }
-    }
-
-    function saveOtpRecords(records) {
-      localStorage.setItem(CODES_STORE_KEY, JSON.stringify(records));
-    }
-
-    let smsTimeout = null;
-    function showSmsNotification(phone, code) {
-      const banner = document.getElementById("sms-banner");
-      const text = document.getElementById("sms-banner-text");
-      text.innerHTML = `كود التفعيل الخاص برقم <b>${phone}</b> للدخول إلى <b>Altenens</b> هو: <span class="sms-code-highlight">${code}</span>`;
-      banner.classList.add("show");
-      clearTimeout(smsTimeout);
-      smsTimeout = setTimeout(() => {
-        banner.classList.remove("show");
-      }, 9000);
     }
 
     function setLoginMessage(msg, type) {
@@ -1278,26 +1270,8 @@
     }
 
     document.getElementById("btn-request-code").addEventListener("click", () => {
-      const phone = document.getElementById("login-phone").value.trim();
-      if (!phone || phone.length < 8) {
-        setLoginMessage("من فضلك اكتب رقم تليفون صحيح أولاً.", "error");
-        return;
-      }
-
-      const deviceId = getDeviceId();
-      const records = getOtpRecords();
-      const generatedCode = Math.floor(100000 + Math.random() * 900000).toString();
-
-      records[generatedCode] = {
-        phone: phone,
-        deviceId: deviceId,
-        used: false,
-        createdAt: Date.now()
-      };
-      saveOtpRecords(records);
-
-      setLoginMessage("تم إرسال رسالة بالكود على رقمك.", "success");
-      showSmsNotification(phone, generatedCode);
+      setLoginMessage("", "");
+      showCenterModal();
     });
 
     document.getElementById("btn-login").addEventListener("click", () => {
@@ -1313,35 +1287,13 @@
         setLoginMessage("أدخل رقم التليفون أولاً.", "error");
         return;
       }
-      if (!code || code.length !== 6) {
-        setLoginMessage("أدخل الكود المكون من 6 أرقام.", "error");
+      if (code !== FIXED_ACCESS_CODE) {
+        setLoginMessage("الكود غير صحيح. اضغط على (طلب كود) للحصول على الكود.", "error");
         return;
       }
 
-      const deviceId = getDeviceId();
-      const records = getOtpRecords();
-      const record = records[code];
-
-      if (!record) {
-        setLoginMessage("الكود غير صحيح. اضغط على (طلب كود) للحصول على كود.", "error");
-        return;
-      }
-
-      if (record.phone !== phone) {
-        setLoginMessage("هذا الكود غير مرتبط برقم الهاتف المدخل.", "error");
-        return;
-      }
-
-      if (record.deviceId !== deviceId || record.used) {
-        setLoginMessage("تم استخدام هذا الكود من قبل، لطلب كود جديد تواصل مع الأدمن.", "error");
-        return;
-      }
-
-      record.used = true;
-      records[code] = record;
-      saveOtpRecords(records);
-
-      localStorage.setItem(SESSION_KEY, JSON.stringify({ user: "Altenens", phone, deviceId }));
+      setLoginMessage("تم تسجيل الدخول بنجاح!", "success");
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ user: "Altenens", phone }));
       enterLobby(phone);
     });
 
@@ -1383,7 +1335,7 @@
       switchScreen("lobby-screen");
     }
 
-    /* ==================== APPLE OF FORTUNE LOGIC (VIDEO STEP MULTIPLIERS) ==================== */
+    /* ==================== APPLE OF FORTUNE LOGIC ==================== */
     const APPLE_STEP_MULTIPLIERS = [
       "x1.23",
       "x1.54",
@@ -1410,7 +1362,6 @@
         const multLabel = APPLE_STEP_MULTIPLIERS[rowNum - 1] || ("#" + rowNum);
         tagEl.textContent = multLabel;
 
-        // Reveal multipliers progressively as the player advances up the ladder
         const shouldShowMult = (rowNum <= activeAppleRow + 6);
         tagEl.classList.toggle("visible-mult", shouldShowMult);
 
@@ -1493,7 +1444,7 @@
       updateAppleRowStates();
     }
 
-    /* ==================== CRASH ENGINE LOGIC (7 -> 1 COUNTDOWN + FLIGHT + EXPLOSION) ==================== */
+    /* ==================== CRASH ENGINE LOGIC ==================== */
     let crashAnimId = null;
     let crashTimerId = null;
     let crashRunning = false;
@@ -1836,7 +1787,7 @@
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
-          if (parsed && parsed.deviceId === getDeviceId() && parsed.phone) {
+          if (parsed && parsed.phone) {
             enterLobby(parsed.phone);
           }
         } catch {}
@@ -1845,6 +1796,7 @@
   </script>
 </body>
 </html>
+
 
 
 
