@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Altenens Games</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <style>
+    :root {
+      --bg-dark: #090608;
+      --card-dark: #160c10;
+      --gold: #f5b921;
+      --orange: #e86b24;
+      --red: #ff2a1f;
+      --crimson: #b81111;
+      --green: #2ecc71;
+      --text-light: #f8f5f5;
+      --text-muted: #b8a6a8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background-color: #050304;
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: var(--bg-dark);
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 45px rgba(255, 30, 20, 0.25);
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* ================= SMS NOTIFICATION ================= */
+    .sms-banner {
+      position: fixed;
+      top: -140px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 406px;
+      background: rgba(26, 12, 15, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 59, 48, 0.45);
+      border-radius: 18px;
+      padding: 14px 16px;
+      z-index: 9999;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      direction: rtl;
+    }
+
+    .sms-banner.show {
+      top: 14px;
+    }
+
+    .sms-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: #d6b8b8;
+    }
+
+    .sms-app {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #ff4d42;
+    }
+
+    .sms-body {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #ffffff;
+    }
+
+    .sms-code-highlight {
+      display: inline-block;
+      background: rgba(255, 42, 31, 0.2);
+      color: #ffd43b;
+      border: 1px solid rgba(255, 59, 48, 0.65);
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      font-size: 15px;
+      margin: 0 3px;
+    }
+
+    /* ================= DRAGON FIRE THEME (LOGIN & LOBBY) ================= */
+    .dragon-bg-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 76% 18%, rgba(255, 32, 20, 0.42), transparent 34%),
+        radial-gradient(circle at 25% 26%, rgba(185, 15, 15, 0.34), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(210, 25, 15, 0.35), transparent 50%),
+        linear-gradient(180deg, #1b0507 0%, #0d0507 48%, #180608 100%);
+    }
+
+    .dragon-svg-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
+      filter: drop-shadow(0 0 18px rgba(255, 35, 20, 0.45));
+    }
+
+    /* ================= LOGIN SCREEN ================= */
+    #login-screen {
+      justify-content: space-between;
+      padding: 28px 20px 24px;
+      position: relative;
+    }
+
+    .login-top,
+    .login-card,
+    .login-footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    .login-top {
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .brand-logo {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      background: #140709;
+      border: 2px solid rgba(255, 55, 35, 0.75);
+      box-shadow: 0 0 24px rgba(255, 35, 20, 0.55);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .login-top h1 {
+      font-size: 26px;
+      font-weight: 900;
+      color: #ff3b2f;
+      text-shadow: 0 0 16px rgba(255, 40, 25, 0.65), 0 2px 6px rgba(0, 0, 0, 0.9);
+      margin-bottom: 5px;
+    }
+
+    .login-top p {
+      color: #e2c8c8;
+      font-size: 13.5px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    .login-card {
+      background: rgba(16, 7, 10, 0.88);
+      border: 2px solid rgba(255, 50, 35, 0.65);
+      border-radius: 20px;
+      padding: 20px 16px;
+      margin: 14px 0;
+      box-shadow:
+        0 0 25px rgba(255, 30, 20, 0.28),
+        inset 0 0 18px rgba(255, 25, 15, 0.14);
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      color: #f3d2d2;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .input-box {
+      width: 100%;
+      background: rgba(9, 4, 6, 0.92);
+      border: 1.5px solid rgba(255, 55, 40, 0.48);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-box:focus {
+      border-color: #ff4538;
+      box-shadow: 0 0 12px rgba(255, 55, 40, 0.35);
+    }
+
+    .input-box[readonly] {
+      color: #ff594d;
+      font-weight: 800;
+      background: rgba(22, 7, 10, 0.95);
+    }
+
+    .code-row {
+      display: flex;
+      gap: 9px;
+      align-items: stretch;
+    }
+
+    .code-row .input-box {
+      flex: 1;
+      text-align: center;
+      letter-spacing: 3px;
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .btn-request-code {
+      background: linear-gradient(135deg, #5e0d0d, #2b0608);
+      border: 1.5px solid rgba(255, 65, 45, 0.75);
+      color: #ff6b5e;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 0 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 0 12px rgba(255, 35, 20, 0.25);
+      transition: transform 0.15s;
+    }
+
+    .btn-request-code:active {
+      transform: scale(0.96);
+    }
+
+    .btn-login {
+      width: 100%;
+      background: linear-gradient(135deg, #d91c14, #7c0909);
+      border: 1.5px solid rgba(255, 95, 75, 0.8);
+      border-radius: 14px;
+      padding: 14px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 0 22px rgba(255, 35, 20, 0.5);
+      transition: transform 0.15s;
+    }
+
+    .btn-login:active {
+      transform: scale(0.98);
+    }
+
+    .login-msg {
+      margin-top: 11px;
+      font-size: 13px;
+      text-align: center;
+      min-height: 20px;
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .login-msg.error {
+      color: #ff645a;
+    }
+
+    .login-msg.success {
+      color: #4ade80;
+    }
+
+    .login-footer {
+      text-align: center;
+      padding-top: 10px;
+      font-size: 13.5px;
+      color: #e6c6c6;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    .login-footer a {
+      color: #ff4d42;
+      text-decoration: none;
+      font-weight: 800;
+      direction: ltr;
+      display: inline-block;
+      margin-top: 4px;
+      border-bottom: 1px dashed rgba(255, 77, 66, 0.7);
+      padding-bottom: 2px;
+    }
+
+    /* ================= LOBBY SCREEN (DRAGON FIRE) ================= */
+    #lobby-screen {
+      position: relative;
+      color: #fff;
+    }
+
+    .lobby-header,
+    .lobby-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .lobby-header {
+      background: rgba(18, 6, 9, 0.88);
+      border-bottom: 1px solid rgba(255, 50, 35, 0.45);
+      color: #fff;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(255, 25, 15, 0.25);
+    }
+
+    .lobby-user-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid #ff4538;
+      box-shadow: 0 0 12px rgba(255, 45, 30, 0.5);
+      overflow: hidden;
+      background: #180608;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .user-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-meta strong {
+      font-size: 15px;
+      color: #ff594d;
+    }
+
+    .user-meta span {
+      font-size: 11.5px;
+      color: #d4b4b4;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .btn-logout {
+      background: rgba(140, 15, 15, 0.35);
+      border: 1px solid rgba(255, 65, 50, 0.6);
+      color: #ffb4ae;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lobby-content {
+      padding: 20px 16px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #ff4d42;
+      text-shadow: 0 0 14px rgba(255, 35, 20, 0.55);
+      margin-bottom: -6px;
+    }
+
+    .game-card {
+      background: rgba(18, 8, 12, 0.9);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 16px rgba(255, 35, 20, 0.22);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1.5px solid rgba(255, 55, 35, 0.55);
+    }
+
+    .game-card:active {
+      transform: scale(0.98);
+    }
+
+    .card-art {
+      height: 190px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .apple-art {
+      background: radial-gradient(circle at 50% 45%, #88b04b 0%, #2d5a27 45%, #122914 100%);
+    }
+
+    .apple-rays {
+      position: absolute;
+      inset: -40px;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 244, 179, 0.16) 0deg 12deg,
+        transparent 12deg 24deg
+      );
+      animation: spinSlow 28s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .demo-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #3aa0e8;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 14px;
+      border-radius: 20px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      z-index: 3;
+    }
+
+    .apple-hero-group {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .card-bottom-strip {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.45));
+      padding: 10px 16px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      z-index: 3;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .card-bottom-strip span {
+      color: #ffd43b;
+      font-weight: 800;
+      font-size: 17px;
+      margin-left: 4px;
+    }
+
+    .crash-art {
+      background: linear-gradient(135deg, #1b2238 0%, #3a233c 45%, #7c3535 100%);
+    }
+
+    .crash-mountains {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 85%, rgba(232, 107, 36, 0.45), transparent 55%),
+        radial-gradient(circle at 80% 25%, rgba(25, 35, 65, 0.8), transparent 60%);
+    }
+
+    .crash-title-glow {
+      position: relative;
+      z-index: 3;
+      font-size: 44px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #ffd43b;
+      text-shadow:
+        0 0 12px rgba(255, 115, 0, 0.95),
+        0 0 26px rgba(255, 60, 0, 0.75),
+        0 4px 0 #c94a00;
+    }
+
+    .card-footer {
+      background: #170a0d;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: ltr;
+      border-top: 1px solid rgba(255, 55, 35, 0.25);
+    }
+
+    .card-footer h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .star-icon {
+      width: 25px;
+      height: 25px;
+      stroke: #f5b921;
+      fill: none;
+      stroke-width: 2.2;
+      transition: fill 0.2s;
+    }
+
+    .star-icon.fav {
+      fill: #f5b921;
+    }
+
+    /* ================= APPLE OF FORTUNE (ORIGINAL LAYOUT + TRAP + ROW LOCK/ADVANCE) ================= */
+    #apple-screen {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(65, 138, 52, 0.35), rgba(10, 31, 18, 0.95)),
+        linear-gradient(180deg, #153822 0%, #0b2114 65%, #12331d 100%);
+      color: #fff;
+      justify-content: space-between;
+      padding-bottom: 12px;
+    }
+
+    .apple-top-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 4px;
+      direction: ltr;
+    }
+
+    .apple-hud-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .apple-balance-pill {
+      background: rgba(9, 25, 15, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 5px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .apple-plus-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #f5b921;
+      color: #111;
+      font-weight: 900;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .apple-title-bar {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #d8f3dc;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .apple-reset-mini {
+      background: rgba(245, 185, 33, 0.2);
+      border: 1px solid rgba(245, 185, 33, 0.55);
+      color: #ffd43b;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .apple-grid-area {
+      flex: 1;
+      padding: 2px 14px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .apple-row {
+      display: grid;
+      grid-template-columns: 32px repeat(5, 1fr);
+      gap: 8px;
+      align-items: center;
+      direction: ltr;
+    }
+
+    .row-step-tag {
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(15, 42, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #79b889;
+      transition: all 0.2s;
+    }
+
+    .apple-row.active-row .row-step-tag {
+      background: #28c745;
+      color: #fff;
+      border-color: #8af59d;
+      box-shadow: 0 0 10px rgba(40, 199, 69, 0.65);
+    }
+
+    .apple-row.locked-row {
+      opacity: 0.72;
+    }
+
+    .wood-disc {
+      height: 38px;
+      border-radius: 19px;
+      background:
+        radial-gradient(circle at 50% 35%, #9c6238 0%, #6e3f1f 75%, #4a2811 100%);
+      border: 2px solid #3c200d;
+      box-shadow:
+        inset 0 2px 4px rgba(255, 225, 185, 0.25),
+        0 3px 6px rgba(0, 0, 0, 0.5);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s, opacity 0.2s;
+    }
+
+    .wood-disc::before {
+      content: "";
+      position: absolute;
+      width: 68%;
+      height: 55%;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 210, 160, 0.25);
+      pointer-events: none;
+    }
+
+    .wood-disc:active:not(.disabled-cell) {
+      transform: scale(0.93);
+    }
+
+    .wood-disc.disabled-cell {
+      cursor: default;
+    }
+
+    /* Red circular trap indicator on rotten apple */
+    .trap-ring {
+      position: absolute;
+      inset: 3px;
+      border-radius: 16px;
+      border: 2.5px solid #ff2a1f;
+      background: radial-gradient(circle, rgba(255, 42, 31, 0.28) 0%, rgba(255, 42, 31, 0.06) 75%);
+      box-shadow: 0 0 10px rgba(255, 42, 31, 0.85);
+      pointer-events: none;
+      animation: pulseTrap 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulseTrap {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.04); opacity: 0.65; }
+    }
+
+    .wood-disc.revealed {
+      background: rgba(13, 36, 20, 0.88);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .wood-disc.revealed.is-trap {
+      background: rgba(95, 14, 14, 0.92);
+      border-color: #ff3b30;
+    }
+
+    .disc-icon {
+      font-size: 20px;
+      line-height: 1;
+      z-index: 2;
+    }
+
+    .apple-bottom-controls {
+      padding: 6px 14px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      direction: ltr;
+    }
+
+    .apple-mod-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .mod-btn {
+      background: rgba(24, 54, 34, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #9ab8a4;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 7px 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .mod-btn.active-mod {
+      background: #f5b921;
+      color: #111;
+      border-color: #ffe07d;
+    }
+
+    .apple-bet-row {
+      display: grid;
+      grid-template-columns: 1fr 105px;
+      gap: 10px;
+      align-items: center;
+      background: rgba(9, 24, 14, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .bet-amount-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .bet-amount-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .bet-range-hint {
+      font-size: 10px;
+      color: #7fa38b;
+    }
+
+    .btn-apple-play {
+      background: #f5b921;
+      color: #111;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 0;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+
+    .apple-footer-bar {
+      display: flex;
+      justify-content: space-around;
+      font-size: 11px;
+      font-weight: 700;
+      color: #9ec2aa;
+      padding-top: 2px;
+    }
+
+    /* ================= CRASH (ORIGINAL TOP STAGE + TARGET BELOW PLANE) ================= */
+    #crash-screen {
+      background: #0d1220;
+      color: #fff;
+      justify-content: space-between;
+      padding-bottom: 18px;
+    }
+
+    .crash-top-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 6px;
+      direction: ltr;
+    }
+
+    .crash-hud-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .crash-balance-pill {
+      background: #1b2234;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 5px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .crash-plus-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #f5b921;
+      color: #111;
+      font-weight: 900;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .crash-top-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 4px 14px 10px;
+      direction: ltr;
+    }
+
+    .crash-tab {
+      padding: 8px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid #e86b24;
+      background: #151c2e;
+      color: #fff;
+    }
+
+    .crash-tab.active-grad {
+      background: linear-gradient(90deg, #f37021, #d8432e);
+      border: none;
+    }
+
+    /* Original Crash Top Box */
+    .crash-top-box {
+      margin: 0 14px;
+      height: 255px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 85% 22%, rgba(255, 120, 35, 0.14), transparent 45%),
+        linear-gradient(180deg, #1b2238 0%, #141a2c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      direction: ltr;
+    }
+
+    .crash-dots-bg {
+      position: absolute;
+      inset: 14px;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1.6px, transparent 1.6px);
+      background-size: 38px 38px;
+      pointer-events: none;
+    }
+
+    #crash-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .crash-readout {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .crash-phase {
+      font-size: 12px;
+      font-weight: 700;
+      color: #a5b1c6;
+      margin-bottom: 4px;
+    }
+
+    .crash-counter {
+      font-size: 48px;
+      font-weight: 900;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .crash-counter.flying {
+      color: #ffd43b;
+    }
+
+    .crash-counter.exploded {
+      color: #ff3b30;
+    }
+
+    /* Pre-round crash target box right below the plane */
+    .crash-target-card {
+      margin: 16px 14px auto;
+      background: #151c2e;
+      border: 1.5px solid rgba(255, 59, 48, 0.55);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .crash-target-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .crash-target-badge {
+      display: inline-block;
+      background: rgba(255, 59, 48, 0.16);
+      border: 2px solid #ff3b30;
+      color: #ff5c52;
+      font-size: 34px;
+      font-weight: 900;
+      padding: 8px 28px;
+      border-radius: 14px;
+      direction: ltr;
+      letter-spacing: 1px;
+      box-shadow: 0 0 20px rgba(255, 59, 48, 0.25);
+    }
+
+    .crash-target-desc {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #9fb0c7;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SMS Notification Banner -->
+  <div id="sms-banner" class="sms-banner">
+    <div class="sms-header">
+      <div class="sms-app">💬 الرسائل • SMS</div>
+      <span>الآن</span>
+    </div>
+    <div class="sms-body" id="sms-banner-text"></div>
+  </div>
+
+  <div class="app-shell">
+
+    <!-- ==================== 1. LOGIN SCREEN ==================== -->
+    <section id="login-screen" class="screen active">
+      <div class="dragon-bg-layer">
+        <svg class="dragon-svg-bg" viewBox="0 0 430 860" preserveAspectRatio="xMidYMid slice">
+          <circle cx="330" cy="145" r="95" fill="#d91610" opacity="0.55" />
+          <path d="M55 240 C95 110, 235 60, 325 115 C365 140, 375 185, 345 215 L315 210 L295 245 L265 225 C225 250, 175 275, 130 340 C95 390, 80 470, 55 560 Z" fill="#180507" stroke="#ff2a1f" stroke-width="3" />
+          <circle cx="298" cy="155" r="7" fill="#ff3b2f" />
+          <path d="M270 115 L292 75 L286 122 Z" fill="#260709" stroke="#ff2a1f" stroke-width="2" />
+          <path d="M240 120 L256 80 L256 126 Z" fill="#260709" stroke="#ff2a1f" stroke-width="2" />
+          <path d="M0 730 L50 675 L95 725 L145 660 L205 735 L270 670 L330 730 L385 675 L430 725 L430 860 L0 860 Z" fill="#120406" stroke="#b81111" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div class="login-top">
+        <div class="brand-logo">
+          <img src="./logo.png" alt="Altenens Logo" />
+        </div>
+        <h1>بوابة الدخول</h1>
+        <p>أدخل رقم هاتفك واطلب كود التفعيل للمتابعة</p>
+      </div>
+
+      <div class="login-card">
+        <div class="input-group">
+          <label>اسم المستخدم (User)</label>
+          <input type="text" id="login-user" class="input-box" value="Altenens" readonly />
+        </div>
+
+        <div class="input-group">
+          <label>رقم التليفون</label>
+          <input type="tel" id="login-phone" class="input-box" placeholder="أدخل رقم هاتفك (مثال: 010xxxxxxxx)" dir="ltr" />
+        </div>
+
+        <div class="input-group">
+          <label>الكود</label>
+          <div class="code-row">
+            <input type="text" id="login-code" class="input-box" maxlength="6" placeholder="------" inputmode="numeric" />
+            <button type="button" class="btn-request-code" id="btn-request-code">طلب كود</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-login" id="btn-login">تسجيل الدخول</button>
+        <div id="login-msg" class="login-msg"></div>
+      </div>
+
+      <div class="login-footer">
+        <div>تواصل معنا من خلال</div>
+        <a href="https://altenens.is/" target="_blank" rel="noopener noreferrer">https://altenens.is/</a>
+      </div>
+    </section>
+
+    <!-- ==================== 2. LOBBY SCREEN ==================== -->
+    <section id="lobby-screen" class="screen">
+      <div class="dragon-bg-layer">
+        <svg class="dragon-svg-bg" viewBox="0 0 430 860" preserveAspectRatio="xMidYMid slice">
+          <circle cx="335" cy="150" r="90" fill="#d91610" opacity="0.48" />
+          <path d="M40 250 C85 120, 230 65, 325 120 C362 142, 370 185, 342 212 L312 208 L292 242 L262 222 C220 248, 172 280, 125 350 C88 405, 72 490, 45 590 Z" fill="#180507" stroke="#ff2a1f" stroke-width="3" />
+          <circle cx="298" cy="158" r="7" fill="#ff3b2f" />
+          <path d="M0 740 L55 685 L105 735 L160 670 L220 740 L285 680 L345 735 L430 685 L430 860 L0 860 Z" fill="#120406" stroke="#b81111" stroke-width="2" />
+        </svg>
+      </div>
+
+      <header class="lobby-header">
+        <div class="lobby-user-badge">
+          <div class="avatar-circle">
+            <img src="./logo.png" alt="Logo" />
+          </div>
+          <div class="user-meta">
+            <strong>Altenens</strong>
+            <span id="display-phone">---</span>
+          </div>
+        </div>
+        <button type="button" class="btn-logout" id="btn-logout">خروج</button>
+      </header>
+
+      <div class="lobby-content">
+        <div class="section-title">الأقسام المتاحة</div>
+
+        <!-- Apple Of Fortune Card -->
+        <div class="game-card" onclick="openGame('apple-screen')">
+          <div class="card-art apple-art">
+            <div class="apple-rays"></div>
+            <div class="demo-badge">DEMO</div>
+            <div class="apple-hero-group">
+              <svg width="230" height="155" viewBox="0 0 230 155">
+                <g transform="translate(36, 42) rotate(-18)">
+                  <rect x="12" y="0" width="16" height="10" rx="3" fill="#c9935b" />
+                  <rect x="14" y="10" width="12" height="10" fill="#d980fa" opacity="0.85" />
+                  <rect x="2" y="20" width="36" height="58" rx="12" fill="url(#purpleGrad)" stroke="#f3a6ff" stroke-width="1.5" />
+                  <circle cx="20" cy="44" r="9" fill="#fff" opacity="0.85" />
+                  <rect x="15" y="51" width="10" height="6" rx="2" fill="#fff" opacity="0.85" />
+                </g>
+                <g transform="translate(154, 48) rotate(22)">
+                  <rect x="12" y="0" width="16" height="10" rx="3" fill="#c9935b" />
+                  <rect x="14" y="10" width="12" height="10" fill="#74b9ff" opacity="0.85" />
+                  <rect x="3" y="20" width="34" height="54" rx="11" fill="url(#blueGrad)" stroke="#a3d8ff" stroke-width="1.5" />
+                </g>
+                <g transform="translate(68, 12)">
+                  <path d="M47 22 Q45 8 54 4" stroke="#5c3317" stroke-width="5" fill="none" stroke-linecap="round" />
+                  <path d="M49 14 Q68 2 76 16 Q60 22 49 14 Z" fill="#6ab04c" stroke="#2d5a27" stroke-width="1.5" />
+                  <path d="M47 28 C25 18, 6 35, 10 64 C14 92, 34 106, 47 100 C60 106, 80 92, 84 64 C88 35, 69 18, 47 28 Z" fill="url(#appleRed)" />
+                  <ellipse cx="26" cy="48" rx="8" ry="16" transform="rotate(-20 26 48)" fill="#ffffff" opacity="0.55" />
+                </g>
+                <defs>
+                  <linearGradient id="appleRed" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ff6b6b" />
+                    <stop offset="45%" stop-color="#e51919" />
+                    <stop offset="100%" stop-color="#7a0404" />
+                  </linearGradient>
+                  <linearGradient id="purpleGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#be2edd" />
+                    <stop offset="100%" stop-color="#5f1273" />
+                  </linearGradient>
+                  <linearGradient id="blueGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3498db" />
+                    <stop offset="100%" stop-color="#1b4f72" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="card-bottom-strip">Win up to <span>x350</span></div>
+          </div>
+          <div class="card-footer">
+            <h3>Apple Of Fortune</h3>
+            <svg class="star-icon" onclick="toggleFav(event, this)" viewBox="0 0 24 24">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Crash Card -->
+        <div class="game-card" onclick="openGame('crash-screen')">
+          <div class="card-art crash-art">
+            <div class="crash-mountains"></div>
+            <svg width="100%" height="100%" viewBox="0 0 380 195" style="position:absolute; inset:0; z-index:2;">
+              <path d="M -10 52 Q 95 75 185 42" stroke="#ffd43b" stroke-width="3.5" fill="none" opacity="0.85" />
+              <g transform="translate(172, 18) rotate(-12)">
+                <ellipse cx="26" cy="18" rx="22" ry="10" fill="#f5b921" stroke="#c97a00" stroke-width="1.5" />
+                <path d="M18 10 Q28 2 38 10 Z" fill="#ffeaa7" />
+                <polygon points="4,14 14,18 6,25" fill="#e86b24" />
+                <rect x="46" y="10" width="4" height="16" rx="2" fill="#fff" />
+              </g>
+              <path d="M 390 155 Q 285 130 195 152" stroke="#ffd43b" stroke-width="3.5" fill="none" opacity="0.85" />
+              <g transform="translate(162, 134) rotate(-8)">
+                <ellipse cx="24" cy="16" rx="20" ry="9" fill="#f5b921" stroke="#c97a00" stroke-width="1.5" />
+                <path d="M12 9 Q22 2 30 9 Z" fill="#ffeaa7" />
+                <polygon points="44,12 34,16 42,22" fill="#e86b24" />
+                <rect x="1" y="9" width="4" height="15" rx="2" fill="#fff" />
+              </g>
+            </svg>
+            <div class="crash-title-glow">CRASH</div>
+          </div>
+          <div class="card-footer">
+            <h3>Crash</h3>
+            <svg class="star-icon" onclick="toggleFav(event, this)" viewBox="0 0 24 24">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. APPLE OF FORTUNE INNER ==================== -->
+    <section id="apple-screen" class="screen">
+      <div class="apple-top-hud">
+        <button type="button" class="apple-hud-btn" onclick="backToLobby()">&#8249;</button>
+        <div class="apple-balance-pill">
+          <span>2.3 ج.م</span>
+          <span class="apple-plus-btn" onclick="initAppleBoard()">+</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="apple-hud-btn" style="font-size:14px;" onclick="initAppleBoard()">↻</span>
+          <span class="apple-hud-btn" style="font-size:14px;">i</span>
+        </div>
+      </div>
+
+      <div class="apple-title-bar">
+        <span>APPLE OF FORTUNE</span>
+        <button type="button" class="apple-reset-mini" onclick="initAppleBoard()">دور جديد</button>
+      </div>
+
+      <div id="apple-board" class="apple-grid-area"></div>
+
+      <div class="apple-bottom-controls">
+        <div class="apple-mod-row">
+          <button type="button" class="mod-btn active-mod" onclick="setBetMod(this, 'min')">MIN</button>
+          <button type="button" class="mod-btn" onclick="setBetMod(this, 'x2')">X2</button>
+          <button type="button" class="mod-btn" onclick="setBetMod(this, 'half')">X/2</button>
+          <button type="button" class="mod-btn" onclick="setBetMod(this, 'max')">MAX</button>
+        </div>
+
+        <div class="apple-bet-row">
+          <div class="bet-amount-box">
+            <div id="apple-bet-display" class="bet-amount-val">12.43 ج.م</div>
+            <div class="bet-range-hint">From 10 ج.م - to 70 032.31 ج.م</div>
+          </div>
+          <button type="button" class="btn-apple-play" onclick="initAppleBoard()">PLAY</button>
+        </div>
+
+        <div class="apple-footer-bar">
+          <span>⚙ SETTINGS</span>
+          <span>⚡ ONE-CLICK BET</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CRASH INNER ==================== -->
+    <section id="crash-screen" class="screen">
+      <div class="crash-top-hud">
+        <button type="button" class="crash-hud-btn" onclick="backToLobby()">&#8249;</button>
+        <div class="crash-balance-pill">
+          <span>2.3 ج.م</span>
+          <span class="crash-plus-btn">+</span>
+        </div>
+        <div style="width:34px;"></div>
+      </div>
+
+      <div class="crash-top-tabs">
+        <div class="crash-tab">T&amp;C</div>
+        <div class="crash-tab active-grad">HISTORY</div>
+      </div>
+
+      <div class="crash-top-box">
+        <div class="crash-dots-bg"></div>
+        <canvas id="crash-canvas"></canvas>
+        <div class="crash-readout">
+          <div id="crash-phase" class="crash-phase">العد التنازلي للإقلاع</div>
+          <div id="crash-counter" class="crash-counter">4</div>
+        </div>
+      </div>
+
+      <div class="crash-target-card">
+        <div class="crash-target-label">الرقم المحدد لانفجار الطيارة في هذا الدور</div>
+        <div id="crash-target-badge" class="crash-target-badge">1.00x</div>
+        <div id="crash-target-desc" class="crash-target-desc">تم تحديد الرقم عشوائياً قبل البدء وعند الوصول إليه ستضرب وتفرقع الطيارة</div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    /* ==================== DEVICE & OTP AUTH LOGIC ==================== */
+    const DEVICE_KEY = "altenens_device_fp";
+    const CODES_STORE_KEY = "altenens_otp_records";
+    const SESSION_KEY = "altenens_active_session";
+
+    function getDeviceId() {
+      let fp = localStorage.getItem(DEVICE_KEY);
+      if (!fp) {
+        fp = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
+        localStorage.setItem(DEVICE_KEY, fp);
+      }
+      return fp;
+    }
+
+    function getOtpRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(CODES_STORE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveOtpRecords(records) {
+      localStorage.setItem(CODES_STORE_KEY, JSON.stringify(records));
+    }
+
+    let smsTimeout = null;
+    function showSmsNotification(phone, code) {
+      const banner = document.getElementById("sms-banner");
+      const text = document.getElementById("sms-banner-text");
+      text.innerHTML = `كود التفعيل الخاص برقم <b>${phone}</b> للدخول إلى <b>Altenens</b> هو: <span class="sms-code-highlight">${code}</span>`;
+      banner.classList.add("show");
+      clearTimeout(smsTimeout);
+      smsTimeout = setTimeout(() => {
+        banner.classList.remove("show");
+      }, 9000);
+    }
+
+    function setLoginMessage(msg, type) {
+      const el = document.getElementById("login-msg");
+      el.textContent = msg;
+      el.className = "login-msg " + (type || "");
+    }
+
+    document.getElementById("btn-request-code").addEventListener("click", () => {
+      const phone = document.getElementById("login-phone").value.trim();
+      if (!phone || phone.length < 8) {
+        setLoginMessage("من فضلك اكتب رقم تليفون صحيح أولاً.", "error");
+        return;
+      }
+
+      const deviceId = getDeviceId();
+      const records = getOtpRecords();
+      const generatedCode = Math.floor(100000 + Math.random() * 900000).toString();
+
+      records[generatedCode] = {
+        phone: phone,
+        deviceId: deviceId,
+        used: false,
+        createdAt: Date.now()
+      };
+      saveOtpRecords(records);
+
+      setLoginMessage("تم إرسال رسالة بالكود على رقمك.", "success");
+      showSmsNotification(phone, generatedCode);
+    });
+
+    document.getElementById("btn-login").addEventListener("click", () => {
+      const user = document.getElementById("login-user").value.trim();
+      const phone = document.getElementById("login-phone").value.trim();
+      const code = document.getElementById("login-code").value.trim();
+
+      if (user !== "Altenens") {
+        setLoginMessage("اسم المستخدم غير صحيح.", "error");
+        return;
+      }
+      if (!phone || phone.length < 8) {
+        setLoginMessage("أدخل رقم التليفون أولاً.", "error");
+        return;
+      }
+      if (!code || code.length !== 6) {
+        setLoginMessage("أدخل الكود المكون من 6 أرقام.", "error");
+        return;
+      }
+
+      const deviceId = getDeviceId();
+      const records = getOtpRecords();
+      const record = records[code];
+
+      if (!record) {
+        setLoginMessage("الكود غير صحيح. اضغط على (طلب كود) للحصول على كود.", "error");
+        return;
+      }
+
+      if (record.phone !== phone) {
+        setLoginMessage("هذا الكود غير مرتبط برقم الهاتف المدخل.", "error");
+        return;
+      }
+
+      if (record.deviceId !== deviceId || record.used) {
+        setLoginMessage("تم استخدام هذا الكود من قبل، لطلب كود جديد تواصل مع الأدمن.", "error");
+        return;
+      }
+
+      record.used = true;
+      records[code] = record;
+      saveOtpRecords(records);
+
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ user: "Altenens", phone, deviceId }));
+      enterLobby(phone);
+    });
+
+    function enterLobby(phone) {
+      document.getElementById("display-phone").textContent = phone;
+      switchScreen("lobby-screen");
+    }
+
+    document.getElementById("btn-logout").addEventListener("click", () => {
+      stopCrashEngine();
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById("login-code").value = "";
+      setLoginMessage("", "");
+      switchScreen("login-screen");
+    });
+
+    /* ==================== NAVIGATION ==================== */
+    function switchScreen(screenId) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+    }
+
+    function toggleFav(e, el) {
+      e.stopPropagation();
+      el.classList.toggle("fav");
+    }
+
+    function openGame(screenId) {
+      switchScreen(screenId);
+      if (screenId === "apple-screen") {
+        initAppleBoard();
+      } else if (screenId === "crash-screen") {
+        startCrashEngine();
+      }
+    }
+
+    function backToLobby() {
+      stopCrashEngine();
+      switchScreen("lobby-screen");
+    }
+
+    /* ==================== APPLE OF FORTUNE LOGIC ==================== */
+    let currentBetVal = 12.43;
+    let activeAppleRow = 1;
+    let appleGameOver = false;
+
+    function setBetMod(btn, mode) {
+      document.querySelectorAll(".mod-btn").forEach(b => b.classList.remove("active-mod"));
+      btn.classList.add("active-mod");
+
+      if (mode === "min") currentBetVal = 10.00;
+      else if (mode === "x2") currentBetVal = Math.min(70032.31, parseFloat((currentBetVal * 2).toFixed(2)));
+      else if (mode === "half") currentBetVal = Math.max(10.00, parseFloat((currentBetVal / 2).toFixed(2)));
+      else if (mode === "max") currentBetVal = 70032.31;
+
+      document.getElementById("apple-bet-display").textContent = currentBetVal.toFixed(2) + " ج.م";
+    }
+
+    function updateAppleRowStates() {
+      const rows = document.querySelectorAll("#apple-board .apple-row");
+      rows.forEach(row => {
+        const rowNum = parseInt(row.dataset.row, 10);
+        row.classList.remove("active-row", "locked-row");
+
+        if (!appleGameOver && rowNum === activeAppleRow) {
+          row.classList.add("active-row");
+        } else {
+          row.classList.add("locked-row");
+        }
+
+        row.querySelectorAll(".wood-disc").forEach(cell => {
+          const isActive = (!appleGameOver && rowNum === activeAppleRow && cell.dataset.revealed === "0");
+          cell.classList.toggle("disabled-cell", !isActive);
+        });
+      });
+    }
+
+    function initAppleBoard() {
+      const board = document.getElementById("apple-board");
+      board.innerHTML = "";
+      activeAppleRow = 1;
+      appleGameOver = false;
+
+      for (let r = 10; r >= 1; r--) {
+        const rowEl = document.createElement("div");
+        rowEl.className = "apple-row";
+        rowEl.dataset.row = r;
+
+        const stepTag = document.createElement("div");
+        stepTag.className = "row-step-tag";
+        stepTag.textContent = "#" + r;
+        rowEl.appendChild(stepTag);
+
+        const trapCol = Math.floor(Math.random() * 5);
+
+        for (let c = 0; c < 5; c++) {
+          const isTrap = (c === trapCol);
+          const cell = document.createElement("div");
+          cell.className = "wood-disc";
+          cell.dataset.row = r;
+          cell.dataset.trap = isTrap ? "1" : "0";
+          cell.dataset.revealed = "0";
+
+          if (isTrap) {
+            const ring = document.createElement("div");
+            ring.className = "trap-ring";
+            cell.appendChild(ring);
+          }
+
+          cell.addEventListener("click", () => {
+            const cellRow = parseInt(cell.dataset.row, 10);
+            if (appleGameOver || cellRow !== activeAppleRow || cell.dataset.revealed === "1") {
+              return;
+            }
+
+            cell.dataset.revealed = "1";
+            cell.classList.add("revealed");
+
+            if (isTrap) {
+              cell.classList.add("is-trap");
+              cell.innerHTML = '<span class="disc-icon">🪱</span>';
+              appleGameOver = true;
+              updateAppleRowStates();
+            } else {
+              cell.innerHTML = '<span class="disc-icon">🍎</span>';
+              if (activeAppleRow < 10) {
+                activeAppleRow++;
+              } else {
+                appleGameOver = true;
+              }
+              updateAppleRowStates();
+            }
+          });
+
+          rowEl.appendChild(cell);
+        }
+
+        board.appendChild(rowEl);
+      }
+
+      updateAppleRowStates();
+    }
+
+    /* ==================== CRASH ENGINE LOGIC (RANDOM UP TO 23x) ==================== */
+    let crashAnimId = null;
+    let crashTimerId = null;
+    let crashRunning = false;
+
+    function generateCrashPointUpTo23() {
+      const roll = Math.random();
+      let val;
+      if (roll < 0.22) {
+        val = 1.00 + Math.random() * 1.49;
+      } else if (roll < 0.58) {
+        val = 2.50 + Math.random() * 6.50;
+      } else if (roll < 0.85) {
+        val = 9.00 + Math.random() * 9.00;
+      } else {
+        val = 18.00 + Math.random() * 5.00;
+      }
+      return parseFloat(Math.min(23.00, val).toFixed(2));
+    }
+
+    function stopCrashEngine() {
+      crashRunning = false;
+      clearInterval(crashTimerId);
+      cancelAnimationFrame(crashAnimId);
+    }
+
+    function startCrashEngine() {
+      stopCrashEngine();
+      crashRunning = true;
+      runCrashCycle();
+    }
+
+    function runCrashCycle() {
+      if (!crashRunning) return;
+
+      const canvas = document.getElementById("crash-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = canvas.offsetWidth * 2;
+      canvas.height = canvas.offsetHeight * 2;
+      ctx.scale(2, 2);
+      const W = canvas.offsetWidth;
+      const H = canvas.offsetHeight;
+
+      const phaseEl = document.getElementById("crash-phase");
+      const counterEl = document.getElementById("crash-counter");
+      const targetBadgeEl = document.getElementById("crash-target-badge");
+      const targetDescEl = document.getElementById("crash-target-desc");
+
+      const targetCrash = generateCrashPointUpTo23();
+      targetBadgeEl.textContent = targetCrash.toFixed(2) + "x";
+      targetDescEl.textContent = `تم تسجيل الرقم عشوائياً قبل البدء: ستضرب وتفرقع الطيارة عند ${targetCrash.toFixed(2)}x`;
+
+      let countdown = 4;
+      phaseEl.textContent = "العد التنازلي للإقلاع";
+      counterEl.className = "crash-counter";
+      counterEl.textContent = countdown;
+      ctx.clearRect(0, 0, W, H);
+
+      crashTimerId = setInterval(() => {
+        if (!crashRunning) {
+          clearInterval(crashTimerId);
+          return;
+        }
+        countdown--;
+        if (countdown > 0) {
+          counterEl.textContent = countdown;
+        } else {
+          clearInterval(crashTimerId);
+          launchCrashFlight(targetCrash, ctx, W, H);
+        }
+      }, 850);
+    }
+
+    function launchCrashFlight(targetCrash, ctx, W, H) {
+      if (!crashRunning) return;
+
+      const phaseEl = document.getElementById("crash-phase");
+      const counterEl = document.getElementById("crash-counter");
+      const targetDescEl = document.getElementById("crash-target-desc");
+
+      phaseEl.textContent = "الطيارة في الجو...";
+      counterEl.className = "crash-counter flying";
+
+      const startTime = performance.now();
+      const flightDurationSec = Math.min(7.5, Math.max(1.2, 1.1 + Math.sqrt(targetCrash) * 1.15));
+
+      function stepFlight(now) {
+        if (!crashRunning) return;
+
+        const elapsed = (now - startTime) / 1000;
+        const ratio = Math.min(1, elapsed / flightDurationSec);
+        const eased = Math.pow(ratio, 1.55);
+        let currentMult = parseFloat((1 + (targetCrash - 1) * eased).toFixed(2));
+
+        if (ratio >= 1 || currentMult >= targetCrash) {
+          currentMult = targetCrash;
+          drawCrashPlane(ctx, W, H, 1, true);
+          counterEl.className = "crash-counter exploded";
+          counterEl.textContent = currentMult.toFixed(2) + "x";
+          phaseEl.textContent = "💥 ضربت وفرقعت الطيارة!";
+          targetDescEl.textContent = `ضربت وفرقعت الطيارة عند ${targetCrash.toFixed(2)}x — جاري تجهيز الدور التالي...`;
+
+          setTimeout(() => {
+            if (crashRunning) runCrashCycle();
+          }, 2600);
+          return;
+        }
+
+        counterEl.textContent = currentMult.toFixed(2) + "x";
+        drawCrashPlane(ctx, W, H, ratio, false);
+        crashAnimId = requestAnimationFrame(stepFlight);
+      }
+
+      crashAnimId = requestAnimationFrame(stepFlight);
+    }
+
+    function drawCrashPlane(ctx, W, H, progress, exploded) {
+      ctx.clearRect(0, 0, W, H);
+
+      const startX = 22;
+      const startY = H - 22;
+      const endX = startX + (W - 76) * progress;
+      const endY = startY - (H - 68) * Math.pow(progress, 0.85);
+
+      const fillGrad = ctx.createLinearGradient(0, endY, 0, startY);
+      fillGrad.addColorStop(0, exploded ? "rgba(255, 59, 48, 0.34)" : "rgba(243, 112, 33, 0.32)");
+      fillGrad.addColorStop(1, "rgba(243, 112, 33, 0.0)");
+
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.quadraticCurveTo(startX + (endX - startX) * 0.55, startY, endX, endY);
+      ctx.lineTo(endX, startY);
+      ctx.closePath();
+      ctx.fillStyle = fillGrad;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.quadraticCurveTo(startX + (endX - startX) * 0.55, startY, endX, endY);
+      ctx.strokeStyle = exploded ? "#ff3b30" : "#f5b921";
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(endX, endY);
+      if (exploded) {
+        ctx.font = "30px Arial";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("💥", 0, 0);
+      } else {
+        ctx.rotate(-0.32);
+        ctx.fillStyle = "#f5b921";
+        ctx.beginPath();
+        ctx.moveTo(18, 0);
+        ctx.lineTo(-14, -7);
+        ctx.lineTo(-10, 0);
+        ctx.lineTo(-14, 7);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#ff6b2b";
+        ctx.beginPath();
+        ctx.moveTo(-2, 0);
+        ctx.lineTo(-10, -13);
+        ctx.lineTo(-13, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#fff3b0";
+        ctx.beginPath();
+        ctx.arc(6, -1, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const saved = localStorage.getItem(SESSION_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.deviceId === getDeviceId() && parsed.phone) {
+            enterLobby(parsed.phone);
+          }
+        } catch {}
+      }
+    });
+  </script>
+</body>
+</html>
